@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "limestone-block",
+  "title": "Limestone block",
+  "description": "An adjustable block of hand-split, layered limestone for Blender, from thin hearth slabs to building stone.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/limestone-block",
+  "tags": [
+    "building",
+    "fireplace",
+    "limestone",
+    "masonry",
+    "rock",
+    "stone",
+    "wall"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  },
+  "release_files": {
+    "Limestone block - Hero.blend": {
+      "size": 67055615,
+      "sha256": "ce0a13e184d2441f9e4ca0ac84083657de189221bf2f0f6df896a0300e823ec9"
+    }
+  }
+}
