@@ -1,30 +1,200 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "limestone-block",
   "title": "Limestone block",
   "description": "An adjustable block of hand-split, layered limestone for Blender, from thin hearth slabs to building stone.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/limestone-block",
-  "tags": [
-    "building",
-    "fireplace",
-    "limestone",
-    "masonry",
-    "rock",
-    "stone",
-    "wall"
-  ],
+  "tags": ["building", "fireplace", "limestone", "masonry", "rock", "stone", "wall"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
-  "release_files": {
-    "Limestone block - Hero.blend": {
-      "size": 67055615,
-      "sha256": "ce0a13e184d2441f9e4ca0ac84083657de189221bf2f0f6df896a0300e823ec9"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {
+      "id": "limestone-block-320",
+      "name": "Limestone block 320",
+      "offer": {"kind": "node_group", "name": "Limestone block"},
+      "settings": {"Seed": 1}
+    },
+    {
+      "id": "limestone-block-460",
+      "name": "Limestone block 460",
+      "offer": {"kind": "node_group", "name": "Limestone block"},
+      "settings": {"Seed": 2, "Length": 0.46, "Depth": 0.22, "Height": 0.14, "Broken corners": 0.3}
+    },
+    {
+      "id": "limestone-block-210",
+      "name": "Limestone block 210",
+      "offer": {"kind": "node_group", "name": "Limestone block"},
+      "settings": {"Seed": 3, "Length": 0.21, "Depth": 0.18, "Height": 0.1}
+    },
+    {
+      "id": "thin-slab-380",
+      "name": "Thin slab 380",
+      "offer": {"kind": "node_group", "name": "Limestone block"},
+      "settings": {"Seed": 4, "Length": 0.38, "Depth": 0.24, "Height": 0.055, "Layers": 0.8}
+    },
+    {
+      "id": "hearth-slab-620",
+      "name": "Hearth slab 620",
+      "offer": {"kind": "node_group", "name": "Limestone block"},
+      "settings": {
+        "Seed": 5,
+        "Length": 0.62,
+        "Depth": 0.45,
+        "Height": 0.07,
+        "Out of square": 0.25,
+        "Broken corners": 0.15,
+        "Split faces": 0.4,
+        "Fossils": 0.25,
+        "Bed roughness": 0.35
+      }
+    },
+    {
+      "id": "fossil-slab-300",
+      "name": "Fossil slab 300",
+      "offer": {"kind": "node_group", "name": "Limestone block"},
+      "settings": {"Seed": 6, "Length": 0.3, "Depth": 0.24, "Height": 0.045, "Fossils": 1.0}
     }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Limestone block",
+        "kind": "node_group",
+        "file": "Limestone block.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.32, "min": 0.03, "max": 4.0, "description": "Along the wall"},
+          {"name": "Depth", "type": "number", "unit": "m", "default": 0.2, "min": 0.03, "max": 3.0, "description": "Into the wall"},
+          {
+            "name": "Height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.11,
+            "min": 0.015,
+            "max": 1.5,
+            "description": "The thickness of the bed of rock it came from"
+          },
+          {
+            "name": "Bottom left",
+            "type": "vector",
+            "default": [0.0, 0.0, 0.0],
+            "description": "Moves one corner of the front, along X and Z, to fit the block to its neighbours"
+          },
+          {
+            "name": "Bottom right",
+            "type": "vector",
+            "default": [0.0, 0.0, 0.0],
+            "description": "Moves one corner of the front, along X and Z, to fit the block to its neighbours"
+          },
+          {
+            "name": "Top left",
+            "type": "vector",
+            "default": [0.0, 0.0, 0.0],
+            "description": "Moves one corner of the front, along X and Z, to fit the block to its neighbours"
+          },
+          {
+            "name": "Top right",
+            "type": "vector",
+            "default": [0.0, 0.0, 0.0],
+            "description": "Moves one corner of the front, along X and Z, to fit the block to its neighbours"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different block for each number"},
+          {
+            "name": "Out of square",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Split with a hammer, so the ends are never quite straight"
+          },
+          {"name": "Broken corners", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 1.0},
+          {
+            "name": "Edge chips",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "From the hammer, and from handling"
+          },
+          {
+            "name": "Split faces",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How rough the broken sides are"
+          },
+          {
+            "name": "Layers",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Thin beds that stand out along the sides"
+          },
+          {
+            "name": "Bed roughness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "The natural top and underside"
+          },
+          {
+            "name": "Fossils",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Shells on the top and underside. Hero only"
+          },
+          {
+            "name": "Soot",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Smoke black on the front, which faces -Y"
+          },
+          {
+            "name": "Hero spacing",
+            "type": "number",
+            "unit": "m",
+            "default": 0.001,
+            "min": 0.0005,
+            "max": 0.02,
+            "description": "Between points at Hero. Raise it when there are hundreds of blocks"
+          },
+          {
+            "name": "Depth spacing",
+            "type": "number",
+            "default": 1.0,
+            "min": 1.0,
+            "max": 8.0,
+            "description": "Times wider going into the wall, where nobody can see"
+          }
+        ],
+        "slots": ["Limestone"],
+        "attributes": ["UVMap", "bed", "cavity", "shell", "soot", "wear"]
+      },
+      {"name": "Limestone block", "kind": "object", "file": "Limestone block.blend"}
+    ]
   }
 }
